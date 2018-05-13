@@ -9,5 +9,5 @@ Knowing that the time-signal requires 1 minute to send all its information, the 
 
 Doing it this way requires 2..3 minutes sync time (with a perfect signal) and has a low probability of false sync (in case of a pure random noise signal):
 * there are 2 fixed bits (0 and 20) and 3 parity bits (28, 35 and 58). Chance that they are all matching, two times is 1/1024
-* furthermore, for 2 consecutive minutes to have an exact difference of 1 minute, from a pure random signal is a change of 1 / (60*24*31*7*12*100)^2
+* furthermore, for 2 consecutive minutes to have an exact difference of 1 minute, from a pure random signal is a change of 1 / (60 x 24 x 31 x 7 x 12 x 100)^2
 So total chance of a false sync is about 7E-21
