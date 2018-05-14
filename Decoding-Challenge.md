@@ -28,4 +28,4 @@ The beginning of a cycle is marked with a missing pulse the last second of the p
 So whenever we detect a rising edge, and the gap was a 'long' gap (because the previous pulse was missing), we decide this is 'time zero'.
 
 ## Reading all bits during one minute cycle
-Assuming signalQuality s fine, and we know the start of the cycle, we will now sample every second somewhere around 150ms **after** each second. If the pulse was short, the signal will be low, if the pulse is long, it will still be high. We don't care about a sporadic odd-shaped pulse or gap. If it gets too bad, a low signalQuality will reset the whole sync process.
+Assuming signalQuality is fine, and we know the start of the cycle, we will now sample every second somewhere around 150ms **after** each second. If the pulse was short, the signal will be low, if the pulse is long, it will still be high. We don't care about a sporadic odd-shaped pulse or gap. If it gets too bad, a low signalQuality will reset the whole sync process.
