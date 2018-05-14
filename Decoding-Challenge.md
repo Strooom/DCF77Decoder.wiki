@@ -32,7 +32,7 @@ Assuming signalQuality is fine, and we know the start of the cycle, we will now 
 After collecting all bits during 1 minute, there are some checks we can do to validate the 'time' we have received:
 * some bits are defined having a fixed value
 * there are 3 parity checks
-* the values for minutes, hours, day-of-week, day, month should not exceed 59, 23, 7, 31, 12.
+* the values for minutes, hours, day, month should not exceed 59, 23, 31, 12.
 If all these checks pass, we assume we have received a valid time.
 
 ## Final Check
