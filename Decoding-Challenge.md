@@ -9,3 +9,16 @@ Knowing that the time-signal requires 1 minute to send all its information, the 
 4. then reading all 59 bits a second time and comparing this time with the previous time..
 
 Doing it this way requires 2..3 minutes sync time (with a perfect signal) and has a low probability of false sync (in case of a pure random noise signal)
+
+## Steady Pulses
+The DCF77 transmits a long-wave radio-signal (77.5 KHz), susceptible to all kinds of (atmosferic) disturbance. For a human being it's easy to tell from a randomly flickering antenna-led. Fortunately, at night, the signal is usually much better. So our approach will be to accurately distinguish a 'good' signal from a 'bad' one, and only try to achieve sync on a good signal.
+
+By its specification, the pulses are 100ms or 200ms, and appear every 1s. (except for no pulse the last second of a minute-cycle). The way I do it is to measure the width of the pulses, measure the width of the 'gap' between the pulses and compare those pulse-widths and pulse-gaps to minimum and maximum values. Everytime there is a valid pulse or gap, a **signalQuality** variable is incremented. Everytime there is an invalid pulse or gap, it is decremented.
+Between minimum and maximum signalQuality here is a **threshold**, and above this threshold we consider the signal to be good.
+A sporadic (not systematic) signal glitch amid a perfect signal, will decrement the signalQuality, but not below the threshold, so we keep going... (so does the gap in the last second of the minute-cycle).
+A bad antenna-signal shows usually many odd shaped pulses, so signalQuality gets decremented more/faster than being incremented by an occasionaly false good pulse, so we never reach the threshold.
+
+This algorythm is simple and effective - I've tested this over years with real antennas.
+You can tune it by adjusting the parameters for minimum and maximum pulse/gap, and signalQuality threshold and range.
+
+
