@@ -30,7 +30,7 @@ So whenever we detect a rising edge, and the gap was a 'long' gap (because the p
 ## Reading all bits during one minute cycle
 Assuming signalQuality is fine, and we know the start of the cycle, we will now sample every second _somewhere_ around 150ms **after** each second. If the pulse was short, the signal will be low, if the pulse is long, it will still be high. We don't care about a sporadic odd-shaped pulse or gap. If it gets too bad, a low signalQuality will reset the whole sync process.
 
-I wrote 'somewhere' around 150ms after each second-start, it's because this is a bot more difficult than it seems. In theory all pulses are clean 100ms or 200ms, and so sampling at 150ms is optimal to distinguish between 0 and 1. However in real life, actual received pulses are not so clean, and optimal sampling requires a bit more effort. The way I do it is to keep track of the timings of the actual falling egde, and to derive an optimal sampling point from there. So even when your HW resolves pulses a bit shorter or longer, the algorythm should adapt and sample at an optimal time to minimize bit-errors.
+Depending on the actual shape of the pulses on your antenna, you can reduce bit-errors by finetuning the sampling point. You should maximize the time between the sampling point and the falling edge of both 0 and 1 pulses.
 
 After collecting all bits during 1 minute, there are some checks we can do to validate the 'time' we have received:
 * some bits are defined having a fixed value
