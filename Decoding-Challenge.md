@@ -28,14 +28,17 @@ The beginning of a cycle is marked with a missing pulse the last second of the p
 So whenever we detect a rising edge, and the gap was a 'long' gap (because the previous pulse was missing), we decide this is 'time zero'.
 
 ## Reading all bits during one minute cycle
-Assuming signalQuality is fine, and we know the start of the cycle, we will now sample every second somewhere around 150ms **after** each second. If the pulse was short, the signal will be low, if the pulse is long, it will still be high. We don't care about a sporadic odd-shaped pulse or gap. If it gets too bad, a low signalQuality will reset the whole sync process.
+Assuming signalQuality is fine, and we know the start of the cycle, we will now sample every second _somewhere_ around 150ms **after** each second. If the pulse was short, the signal will be low, if the pulse is long, it will still be high. We don't care about a sporadic odd-shaped pulse or gap. If it gets too bad, a low signalQuality will reset the whole sync process.
+
+I wrote 'somewhere' around 150ms after each second-start, it's because this is a bot more difficult than it seems. In theory all pulses are clean 100ms or 200ms, and so sampling at 150ms is optimal to distinguish between 0 and 1. However in real life, actual received pulses are not so clean, and optimal sampling requires a bit more effort. The way I do it is to keep track of the timings of the actual falling egde, and to derive an optimal sampling point from there. So even when your HW resolves pulses a bit shorter or longer, the algorythm should adapt and sample at an optimal time to minimize bit-errors.
+
 After collecting all bits during 1 minute, there are some checks we can do to validate the 'time' we have received:
 * some bits are defined having a fixed value
 * there are 3 parity checks
 * the values for minutes, hours, day, month should not exceed 59, 23, 31, 12.
-If all these checks pass, we assume we have received a valid time.
+If all these checks pass, we assume we have received a **valid** time.
 
 ## Final Check
-With all of the above, I found that it's still too early to decide we have decoded the correct time. Some sporadic glitches can flip 2 (or more) bits and still yield a valid check. So for more reliability, we require 2 consecutive valid time-checks, and additionaly time2 should be time1 + 1 minute.
+With all of the above, I found that it's still too early to decide we have decoded the **correct** time. Some sporadic glitches can flip 2 (or more) bits and still yield a valid check. So for more reliability, we require 2 consecutive valid time-checks, and additionaly time2 should be time1 + 1 minute.
 
 In my tests, this has proven to be a sufficiently reliable way of validating the decoded time-signal. 
