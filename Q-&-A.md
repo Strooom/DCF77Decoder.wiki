@@ -6,4 +6,9 @@
 * An Interrupt-based version would be more difficult to test and debug, so unless there is a real need, I don't use them.
 * I don't like to trigger interrupts from an 'unknown' signal. 
 
+***
+
+**Q** : Can I use several DCF77Decoder objects in one project / sketch ?
+
+**A** : Yes, you can. You could eg. test different antenna-HW.
 
