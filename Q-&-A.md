@@ -1,3 +1,8 @@
 **Q** : Why don't you use interrupts to detect the signal-pulses and their flanks ?
-**A** : Because there is no need for 'low latency'. In fact the DCF77 signal is only a 1 bps signal, and it is simpler to just sample it eg. every 5 or 10ms.
+
+**A** : Because:
+* There is no need for 'low latency', the DCF77 signal is only a 1 bps signal.
+* Its also harder to work with HW-interrupts in Object Oriented Programming.
+* An Interrupt-based version would be more difficult to test and debug, so unless there is a real need, I don't use them.
+
 
